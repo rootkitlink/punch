@@ -4,7 +4,7 @@ const THEME_KEY = 'punch.theme.v1';
 
 export const THEME_META_COLOR: Record<Theme, string> = {
   light: '#f6f0e4',
-  dark: '#15110e',
+  dark: '#1e202c',
 };
 
 function parseTheme(value: string | null | undefined): Theme | null {
