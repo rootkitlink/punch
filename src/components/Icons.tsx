@@ -249,6 +249,30 @@ export function IconInfo(p: IconProps) {
   );
 }
 
+export function IconMoon(p: IconProps) {
+  return (
+    <Svg {...p}>
+      <path d="M20.2 14.3A8.4 8.4 0 0 1 9.7 3.8a8.5 8.5 0 1 0 10.5 10.5z" />
+    </Svg>
+  );
+}
+
+export function IconSun(p: IconProps) {
+  return (
+    <Svg {...p}>
+      <circle cx="12" cy="12" r="4" />
+      <path d="M12 2.5v2.3" />
+      <path d="M12 19.2v2.3" />
+      <path d="M2.5 12h2.3" />
+      <path d="M19.2 12h2.3" />
+      <path d="M5.2 5.2l1.6 1.6" />
+      <path d="M17.2 17.2l1.6 1.6" />
+      <path d="M5.2 18.8l1.6-1.6" />
+      <path d="M17.2 6.8l1.6-1.6" />
+    </Svg>
+  );
+}
+
 /** Фирменный знак: «взрыв» с восклицательным знаком. */
 export function BrandMark({ size = 40 }: { size?: number }) {
   return (

@@ -2,9 +2,12 @@
    Панч — тренажёр остроумия
    Светлый «стендап-постер»: кремовая бумага, чёрная тушь, коралл и жёлтый,
    жёсткие смещённые тени, крупная типографика.
+   Ночная тема — тот же постер на тёмной сцене: тёплая чернильная бумага,
+   кремовые контуры, те же коралл и жёлтый.
    ═══════════════════════════════════════════════════════════════════════════ */
 
 :root {
+  color-scheme: light;
   --bg: #f6f0e4;
   --bg-deep: #ebe1cd;
   --paper: #fffdf8;
@@ -21,6 +24,27 @@
   --green-soft: #d9f3e4;
   --green-ink: #14663f;
   --red: #c93a22;
+  --danger-solid: #c93a22;
+  --danger-on: #ffffff;
+  --on-accent: #171412;
+  --highlight: #ffd23f;
+  --coral-hover: #ff6b50;
+  --diff-off: #c9bea9;
+  --verdict-bad: #e9e1d2;
+  --h2h-good: #fff7d1;
+  --h2h-meh: #ffece6;
+  --track: #f1e8d8;
+  --bar-empty: #e2d7c3;
+  --skeleton-a: #ece2cf;
+  --skeleton-b: #f9f4ea;
+  --dot: rgba(23, 20, 18, 0.06);
+  --line: rgba(23, 20, 18, 0.15);
+  --line-strong: rgba(23, 20, 18, 0.35);
+  --press-bg: rgba(23, 20, 18, 0.07);
+  --inset-shadow: rgba(23, 20, 18, 0.06);
+  --surface-translucent: rgba(255, 253, 248, 0.72);
+  --overlay: #f6f0e4;
+  --mistake-border: #c6472f;
   --border: 2px solid var(--ink);
   --shadow: 4px 4px 0 var(--ink);
   --shadow-sm: 3px 3px 0 var(--ink);
@@ -30,6 +54,47 @@
   --font-body: 'Onest Variable', 'Onest', system-ui, -apple-system, 'Segoe UI', sans-serif;
   --safe-top: env(safe-area-inset-top, 0px);
   --safe-bottom: env(safe-area-inset-bottom, 0px);
+}
+
+:root[data-theme='dark'] {
+  color-scheme: dark;
+  --bg: #15110e;
+  --bg-deep: #241d17;
+  --paper: #201a15;
+  --paper-warm: #282018;
+  --ink: #f7efe2;
+  --ink-soft: #c9bba7;
+  --ink-faint: #a99b88;
+  --coral: #ff6b4c;
+  --coral-soft: #3d211a;
+  --coral-ink: #ffc2b3;
+  --yellow: #ffd23f;
+  --yellow-soft: #3a2f15;
+  --green: #2fbd74;
+  --green-soft: #173729;
+  --green-ink: #86e3b4;
+  --red: #ff8068;
+  --danger-solid: #c93a22;
+  --danger-on: #ffffff;
+  --on-accent: #171412;
+  --highlight: #6a4d12;
+  --coral-hover: #ff8268;
+  --diff-off: #5d5146;
+  --verdict-bad: #342c24;
+  --h2h-good: #332a11;
+  --h2h-meh: #3a211b;
+  --track: #362d25;
+  --bar-empty: #3a3129;
+  --skeleton-a: #2c241d;
+  --skeleton-b: #3b3027;
+  --dot: rgba(247, 239, 226, 0.055);
+  --line: rgba(247, 239, 226, 0.16);
+  --line-strong: rgba(247, 239, 226, 0.34);
+  --press-bg: rgba(247, 239, 226, 0.1);
+  --inset-shadow: rgba(0, 0, 0, 0.28);
+  --surface-translucent: rgba(36, 29, 23, 0.82);
+  --overlay: #15110e;
+  --mistake-border: #ff7d63;
 }
 
 *,
@@ -48,7 +113,7 @@ body {
   margin: 0;
   min-height: 100dvh;
   background-color: var(--bg);
-  background-image: radial-gradient(rgba(23, 20, 18, 0.06) 1px, transparent 1.2px);
+  background-image: radial-gradient(var(--dot) 1px, transparent 1.2px);
   background-size: 18px 18px;
   color: var(--ink);
   font-family: var(--font-body);
@@ -61,7 +126,7 @@ body {
 
 ::selection {
   background: var(--yellow);
-  color: var(--ink);
+  color: var(--on-accent);
 }
 
 [hidden] {
@@ -122,6 +187,7 @@ button {
 }
 
 .brand {
+  flex: none;
   display: inline-flex;
   align-items: center;
   gap: 8px;
@@ -162,10 +228,20 @@ button {
   white-space: nowrap;
 }
 
+.topbar-actions {
+  flex: 1 1 auto;
+  min-width: 0;
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 8px;
+}
+
 .model-chip {
   display: inline-flex;
   align-items: center;
   gap: 7px;
+  flex: 0 1 auto;
   max-width: 46vw;
   padding: 6px 11px;
   background: var(--paper);
@@ -189,6 +265,28 @@ button {
   text-overflow: ellipsis;
   white-space: nowrap;
   min-width: 0;
+}
+
+.theme-toggle {
+  flex: none;
+  width: 38px;
+  height: 38px;
+  padding: 0;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  background: var(--paper);
+  color: var(--ink);
+  border: var(--border);
+  border-radius: 50%;
+  box-shadow: 2px 2px 0 var(--ink);
+  cursor: pointer;
+  transition: transform 0.08s ease, box-shadow 0.08s ease, background-color 0.15s ease;
+}
+
+.theme-toggle:active {
+  transform: translate(2px, 2px);
+  box-shadow: none;
 }
 
 .status-dot {
@@ -308,6 +406,7 @@ button {
 .tab.is-active .tab-icon {
   background: var(--yellow);
   border-color: var(--ink);
+  color: var(--on-accent);
 }
 
 .tab-label {
@@ -328,7 +427,7 @@ button {
   min-width: 17px;
   padding: 2px 4px;
   background: var(--coral);
-  color: var(--ink);
+  color: var(--on-accent);
   border: 1.5px solid var(--ink);
   border-radius: 999px;
   font-size: 9px;
@@ -373,6 +472,7 @@ button {
 
 .btn-primary {
   background: var(--coral);
+  color: var(--on-accent);
 }
 
 .btn-secondary {
@@ -390,13 +490,13 @@ button {
 
 .btn-ghost:active:not(:disabled) {
   transform: none;
-  background: rgba(23, 20, 18, 0.07);
+  background: var(--press-bg);
   box-shadow: none;
 }
 
 .btn-danger {
-  background: var(--red);
-  color: #fff;
+  background: var(--danger-solid);
+  color: var(--danger-on);
 }
 
 .btn-lg {
@@ -493,6 +593,7 @@ button {
 
 .chip-btn.is-saved {
   background: var(--yellow);
+  color: var(--on-accent);
   cursor: default;
 }
 
@@ -505,15 +606,16 @@ button {
 
 .chip-btn-danger {
   background: var(--coral);
+  color: var(--on-accent);
 }
 
 .chip-btn-quiet:active:not(:disabled) {
-  background: rgba(23, 20, 18, 0.07);
+  background: var(--press-bg);
 }
 
 @media (hover: hover) {
   .btn-primary:hover:not(:disabled) {
-    background: #ff6b50;
+    background: var(--coral-hover);
   }
   .btn-secondary:hover:not(:disabled) {
     background: var(--yellow-soft);
@@ -527,6 +629,9 @@ button {
   }
   .link-btn:hover {
     text-decoration-thickness: 3px;
+  }
+  .theme-toggle:hover {
+    background: var(--yellow-soft);
   }
 }
 
@@ -549,11 +654,13 @@ button {
 
 .sticker-yellow {
   background: var(--yellow);
+  color: var(--on-accent);
   transform: rotate(-1.5deg);
 }
 
 .sticker-coral {
   background: var(--coral);
+  color: var(--on-accent);
   transform: rotate(-2deg);
 }
 
@@ -579,6 +686,7 @@ button {
 
 .chip-yellow {
   background: var(--yellow);
+  color: var(--on-accent);
 }
 
 .chip-ink {
@@ -677,6 +785,7 @@ button {
   gap: 12px;
   padding: 14px;
   background: var(--yellow);
+  color: var(--on-accent);
   border: var(--border);
   border-radius: var(--radius);
   box-shadow: var(--shadow);
@@ -690,6 +799,7 @@ button {
   align-items: center;
   justify-content: center;
   background: var(--paper);
+  color: var(--ink);
   border: var(--border);
   border-radius: 50%;
 }
@@ -814,7 +924,7 @@ button {
 }
 
 .diff-off {
-  color: #c9bea9;
+  color: var(--diff-off);
 }
 
 .setup-context {
@@ -844,7 +954,7 @@ button {
   flex-wrap: wrap;
   margin-top: 2px;
   padding-top: 6px;
-  border-top: 2px dashed rgba(23, 20, 18, 0.16);
+  border-top: 2px dashed var(--line);
 }
 
 .setup-foot .btn-ghost {
@@ -924,10 +1034,9 @@ button {
   color: var(--ink);
   border: var(--border);
   border-radius: var(--radius-sm);
-  box-shadow: inset 2px 2px 0 rgba(23, 20, 18, 0.06);
+  box-shadow: inset 2px 2px 0 var(--inset-shadow);
   font-family: var(--font-body);
   font-size: 16px;
-  color-scheme: light;
   outline: none;
   transition: box-shadow 0.12s ease;
 }
@@ -1028,7 +1137,7 @@ button {
 .skeleton-lines span {
   height: 11px;
   border-radius: 999px;
-  background: linear-gradient(90deg, #ece2cf 0%, #f9f4ea 50%, #ece2cf 100%);
+  background: linear-gradient(90deg, var(--skeleton-a) 0%, var(--skeleton-b) 50%, var(--skeleton-a) 100%);
   background-size: 200% 100%;
   animation: shimmer 1.4s linear infinite;
 }
@@ -1093,8 +1202,8 @@ button {
   align-items: flex-start;
   gap: 10px;
   padding: 10px 12px;
-  background: rgba(255, 253, 248, 0.7);
-  border: 2px dashed rgba(23, 20, 18, 0.35);
+  background: var(--surface-translucent);
+  border: 2px dashed var(--line-strong);
   border-radius: var(--radius-sm);
 }
 
@@ -1135,7 +1244,7 @@ button {
   background: var(--bg);
   border: var(--border);
   border-radius: var(--radius-sm);
-  box-shadow: inset 3px 3px 0 rgba(23, 20, 18, 0.05);
+  box-shadow: inset 3px 3px 0 var(--inset-shadow);
 }
 
 .answer-label {
@@ -1220,7 +1329,7 @@ button {
 }
 
 .verdict-bad {
-  background: #e9e1d2;
+  background: var(--verdict-bad);
 }
 
 .verdict-meh {
@@ -1233,10 +1342,12 @@ button {
 
 .verdict-good {
   background: var(--yellow);
+  color: var(--on-accent);
 }
 
 .verdict-great {
   background: var(--coral);
+  color: var(--on-accent);
 }
 
 .verdict-notes {
@@ -1249,7 +1360,7 @@ button {
   padding: 3px 7px;
   border: 1.5px dashed var(--ink-soft);
   border-radius: 6px;
-  background: rgba(255, 253, 248, 0.7);
+  background: var(--surface-translucent);
   font-size: 11px;
   font-weight: 600;
   color: var(--ink-soft);
@@ -1282,7 +1393,7 @@ button {
 .subscore-track {
   display: block;
   height: 12px;
-  background: #f1e8d8;
+  background: var(--track);
   border: var(--border);
   border-radius: 999px;
   overflow: hidden;
@@ -1336,7 +1447,7 @@ button {
   flex-direction: column;
   gap: 8px;
   padding-top: 12px;
-  border-top: 2px dashed rgba(23, 20, 18, 0.15);
+  border-top: 2px dashed var(--line);
 }
 
 .feedback-grid {
@@ -1416,6 +1527,7 @@ button {
   gap: 5px;
   padding: 12px 14px;
   background: var(--yellow);
+  color: var(--on-accent);
   border: var(--border);
   border-radius: var(--radius-sm);
   box-shadow: var(--shadow-sm);
@@ -1450,7 +1562,7 @@ button {
   gap: 10px;
   flex-wrap: wrap;
   padding-top: 12px;
-  border-top: 2px dashed rgba(23, 20, 18, 0.15);
+  border-top: 2px dashed var(--line);
 }
 
 .feedback-buttons {
@@ -1483,6 +1595,7 @@ button {
 
 .icon-toggle.is-on {
   background: var(--yellow);
+  color: var(--on-accent);
   box-shadow: 2px 2px 0 var(--ink);
 }
 
@@ -1544,11 +1657,11 @@ button {
 }
 
 .h2h-good {
-  background: #fff7d1;
+  background: var(--h2h-good);
 }
 
 .h2h-meh {
-  background: #ffece6;
+  background: var(--h2h-meh);
 }
 
 .h2h-neutral {
@@ -1637,7 +1750,7 @@ button {
 }
 
 .first-details {
-  background: rgba(255, 253, 248, 0.72);
+  background: var(--surface-translucent);
   box-shadow: none;
   overflow: hidden;
 }
@@ -1819,6 +1932,7 @@ button {
 .joke-fun {
   padding: 4px 8px;
   background: var(--yellow);
+  color: var(--on-accent);
   border: var(--border);
   border-radius: 999px;
   font-family: var(--font-display);
@@ -1844,7 +1958,7 @@ button {
 .joke-setup {
   margin: 0;
   padding-top: 8px;
-  border-top: 2px dashed rgba(23, 20, 18, 0.14);
+  border-top: 2px dashed var(--line);
   font-size: 12.5px;
   line-height: 1.4;
   color: var(--ink-soft);
@@ -1911,7 +2025,7 @@ button {
   align-items: center;
   gap: 8px;
   padding: 10px 12px;
-  background: rgba(255, 253, 248, 0.65);
+  background: var(--surface-translucent);
   border: 2px dashed var(--ink);
   border-radius: var(--radius-sm);
   font-size: 13px;
@@ -1996,7 +2110,7 @@ button {
 .tech-uses {
   padding: 3px 7px;
   background: var(--yellow);
-  color: var(--ink);
+  color: var(--on-accent);
   border: var(--border);
   border-radius: 999px;
   font-size: 10.5px;
@@ -2031,8 +2145,8 @@ button {
   flex-direction: column;
   gap: 10px;
   padding: 12px 14px 14px;
-  background: #fffbf3;
-  border-top: 2px dashed rgba(23, 20, 18, 0.16);
+  background: var(--paper-warm);
+  border-top: 2px dashed var(--line);
 }
 
 .tech-desc {
@@ -2060,7 +2174,7 @@ button {
 
 .tech-mistake {
   background: var(--coral-soft);
-  border: 2px dashed #c6472f;
+  border: 2px dashed var(--mistake-border);
 }
 
 .tech-exercise {
@@ -2117,10 +2231,12 @@ button {
 
 .tile-icon-star {
   background: var(--yellow);
+  color: var(--on-accent);
 }
 
 .tile-icon-coral {
   background: var(--coral);
+  color: var(--on-accent);
 }
 
 .tile-icon-ink {
@@ -2187,7 +2303,7 @@ button {
 }
 
 .activity-bar.is-empty {
-  background: #e2d7c3;
+  background: var(--bar-empty);
   border: none;
   border-radius: 2px;
 }
@@ -2274,6 +2390,7 @@ button {
   align-items: center;
   justify-content: center;
   background: var(--yellow);
+  color: var(--on-accent);
   border: var(--border);
   border-radius: 50%;
 }
@@ -2305,7 +2422,7 @@ button {
   justify-content: space-between;
   gap: 10px;
   padding: 8px 0;
-  border-bottom: 2px dashed rgba(23, 20, 18, 0.12);
+  border-bottom: 2px dashed var(--line);
   font-size: 13.5px;
 }
 
@@ -2333,6 +2450,7 @@ button {
   min-width: 38px;
   padding: 3px 6px;
   background: var(--yellow);
+  color: var(--on-accent);
   border: var(--border);
   border-radius: 8px;
   font-family: var(--font-display);
@@ -2343,7 +2461,7 @@ button {
 
 .mistakes-block {
   padding-top: 8px;
-  border-top: 2px dashed rgba(23, 20, 18, 0.12);
+  border-top: 2px dashed var(--line);
 }
 
 .history-section {
@@ -2433,6 +2551,7 @@ button {
 
 .score-pill-accent {
   background: var(--yellow);
+  color: var(--on-accent);
 }
 
 .score-pill.is-muted {
@@ -2457,8 +2576,8 @@ button {
   flex-direction: column;
   gap: 10px;
   padding: 12px 13px 13px;
-  background: #fffbf3;
-  border-top: 2px dashed rgba(23, 20, 18, 0.15);
+  background: var(--paper-warm);
+  border-top: 2px dashed var(--line);
 }
 
 .history-full-setup {
@@ -2587,6 +2706,7 @@ button {
 .provider-badge {
   padding: 2px 6px;
   background: var(--yellow);
+  color: var(--on-accent);
   border: 1.5px solid var(--ink);
   border-radius: 999px;
   font-family: var(--font-body);
@@ -2791,7 +2911,7 @@ button {
   justify-content: space-between;
   gap: 14px;
   padding: 10px 0;
-  border-bottom: 2px dashed rgba(23, 20, 18, 0.12);
+  border-bottom: 2px dashed var(--line);
 }
 
 .switch-row:first-of-type {
@@ -2962,8 +3082,8 @@ button {
   align-items: flex-start;
   justify-content: center;
   padding: calc(20px + var(--safe-top)) 16px calc(24px + var(--safe-bottom));
-  background: rgba(246, 240, 228, 0.97);
-  background-image: radial-gradient(rgba(23, 20, 18, 0.06) 1px, transparent 1.2px);
+  background: var(--overlay);
+  background-image: radial-gradient(var(--dot) 1px, transparent 1.2px);
   background-size: 18px 18px;
   overflow-y: auto;
 }
@@ -3023,7 +3143,7 @@ button {
 
 .onboarding-title .hl {
   padding: 0 2px;
-  background: linear-gradient(180deg, transparent 58%, var(--yellow) 58%, var(--yellow) 93%, transparent 93%);
+  background: linear-gradient(180deg, transparent 58%, var(--highlight) 58%, var(--highlight) 93%, transparent 93%);
 }
 
 .onboarding-lead {
@@ -3061,6 +3181,7 @@ button {
   align-items: center;
   justify-content: center;
   background: var(--yellow);
+  color: var(--on-accent);
   border: var(--border);
   border-radius: 10px;
   font-family: var(--font-display);

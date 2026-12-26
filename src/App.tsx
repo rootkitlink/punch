@@ -1,5 +1,5 @@
 import { useCallback, useEffect, useMemo, useState } from 'react';
-import { BrandMark } from './components/Icons';
+import { BrandMark, IconMoon, IconSun } from './components/Icons';
 import { Onboarding } from './components/Onboarding';
 import { TabBar } from './components/TabBar';
 import { CATEGORY_IDS } from './data/setups';
@@ -33,6 +33,7 @@ import {
   setOnboarded,
   type ParsedImport,
 } from './lib/storage';
+import { applyTheme, initialTheme, saveTheme, savedTheme, type Theme } from './lib/theme';
 import { downloadFile } from './lib/utils';
 import { CollectionScreen } from './screens/CollectionScreen';
 import { ProgressScreen } from './screens/ProgressScreen';
@@ -64,6 +65,34 @@ export default function App() {
     return raw === 'all' || CATEGORY_IDS.includes(raw as CategoryId) ? (raw as CategoryId | 'all') : 'all';
   });
   const [showOnboarding, setShowOnboarding] = useState<boolean>(() => !isOnboarded());
+  const [theme, setTheme] = useState<Theme>(() => initialTheme());
+
+  // Тема: применяем к документу и следим за системной, пока пользователь не выбрал вручную.
+  useEffect(() => {
+    applyTheme(theme);
+  }, [theme]);
+
+  useEffect(() => {
+    let mq: MediaQueryList;
+    try {
+      mq = window.matchMedia('(prefers-color-scheme: dark)');
+    } catch {
+      return;
+    }
+    const onChange = (event: MediaQueryListEvent) => {
+      if (!savedTheme()) setTheme(event.matches ? 'dark' : 'light');
+    };
+    mq.addEventListener('change', onChange);
+    return () => mq.removeEventListener('change', onChange);
+  }, []);
+
+  const toggleTheme = useCallback(() => {
+    setTheme((prev) => {
+      const next: Theme = prev === 'dark' ? 'light' : 'dark';
+      saveTheme(next);
+      return next;
+    });
+  }, []);
 
   // Загрузка локальных данных при старте.
   useEffect(() => {
@@ -237,10 +266,22 @@ export default function App() {
               <span className="brand-sub">тренажёр остроумия</span>
             </span>
           </button>
-          <button type="button" className={`model-chip ${chipTone}`} onClick={handleOpenSettings} title={chipTitle}>
-            <span className="status-dot" aria-hidden="true" />
-            <span className="model-chip-text">{chipText}</span>
-          </button>
+          <div className="topbar-actions">
+            <button type="button" className={`model-chip ${chipTone}`} onClick={handleOpenSettings} title={chipTitle}>
+              <span className="status-dot" aria-hidden="true" />
+              <span className="model-chip-text">{chipText}</span>
+            </button>
+            <button
+              type="button"
+              className="theme-toggle"
+              onClick={toggleTheme}
+              aria-label={theme === 'dark' ? 'Включить светлую тему' : 'Включить ночной режим'}
+              aria-pressed={theme === 'dark'}
+              title={theme === 'dark' ? 'Включить светлую тему' : 'Включить ночной режим'}
+            >
+              {theme === 'dark' ? <IconSun size={19} /> : <IconMoon size={19} />}
+            </button>
+          </div>
         </div>
       </header>
 
@@ -286,6 +327,8 @@ export default function App() {
             settings={settings}
             onChange={handleSettingsChange}
             counts={counts}
+            theme={theme}
+            onToggleTheme={toggleTheme}
             onExport={handleExport}
             onApplyImport={handleApplyImport}
             onResetProgress={handleResetProgress}

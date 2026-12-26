@@ -14,6 +14,7 @@ import { fetchModels, testConnection, type ModelInfo } from '../lib/evaluator';
 import { describeLlmError } from '../lib/llm';
 import { PROMPT_VERSION } from '../lib/prompts';
 import { parseImport, type ParsedImport } from '../lib/storage';
+import type { Theme } from '../lib/theme';
 import { plural, truncate } from '../lib/utils';
 import type { ProviderConfig, Settings } from '../types';
 
@@ -34,6 +35,8 @@ interface SettingsScreenProps {
   settings: Settings;
   onChange: (next: Settings) => void;
   counts: { attempts: number; sessions: number; jokes: number };
+  theme: Theme;
+  onToggleTheme: () => void;
   onExport: () => void;
   onApplyImport: (parsed: ParsedImport) => Promise<void>;
   onResetProgress: () => Promise<void>;
@@ -44,6 +47,8 @@ export function SettingsScreen({
   settings,
   onChange,
   counts,
+  theme,
+  onToggleTheme,
   onExport,
   onApplyImport,
   onResetProgress,
@@ -189,7 +194,7 @@ export function SettingsScreen({
     <div className="screen settings-screen">
       <div className="page-head">
         <h1 className="page-title">Настройки</h1>
-        <p className="page-lead">Подключи ИИ-тренера, выбери формат тренировок и управляй своими данными.</p>
+        <p className="page-lead">Подключи ИИ-тренера, настрой оформление и формат тренировок и управляй своими данными.</p>
       </div>
 
       {/* ── Провайдер ── */}
@@ -405,6 +410,34 @@ export function SettingsScreen({
             <p>{preset.note}</p>
           </div>
         )}
+      </section>
+
+      {/* ── Оформление ── */}
+      <section className="panel">
+        <div className="panel-head">
+          <h2 className="panel-title">Оформление</h2>
+          <span className="panel-sub">тема</span>
+        </div>
+
+        <div className="switch-row">
+          <div>
+            <div className="switch-title">Ночной режим</div>
+            <p className="switch-desc">
+              Тёмная тема для вечерних тренировок. Переключается и кнопкой с луной в шапке; выбор запоминается на этом
+              устройстве.
+            </p>
+          </div>
+          <button
+            type="button"
+            role="switch"
+            aria-checked={theme === 'dark'}
+            aria-label="Ночной режим"
+            className={`switch ${theme === 'dark' ? 'is-on' : ''}`}
+            onClick={onToggleTheme}
+          >
+            <span className="switch-knob" />
+          </button>
+        </div>
       </section>
 
       {/* ── Тренировка ── */}
