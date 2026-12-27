@@ -3,7 +3,7 @@ export type Theme = 'light' | 'dark';
 const THEME_KEY = 'punch.theme.v1';
 
 export const THEME_META_COLOR: Record<Theme, string> = {
-  light: '#f6f0e4',
+  light: '#e6d5b7',
   dark: '#1e202c',
 };
 

@@ -69,9 +69,9 @@ export function IconSliders(p: IconProps) {
       <path d="M4 7h16" />
       <path d="M4 12h16" />
       <path d="M4 17h16" />
-      <circle cx="9" cy="7" r="2.4" fill="var(--paper, #FFFDF8)" />
-      <circle cx="15.5" cy="12" r="2.4" fill="var(--paper, #FFFDF8)" />
-      <circle cx="8" cy="17" r="2.4" fill="var(--paper, #FFFDF8)" />
+      <circle cx="9" cy="7" r="2.4" fill="var(--paper, #F5EDE0)" />
+      <circle cx="15.5" cy="12" r="2.4" fill="var(--paper, #F5EDE0)" />
+      <circle cx="8" cy="17" r="2.4" fill="var(--paper, #F5EDE0)" />
     </Svg>
   );
 }
@@ -280,18 +280,18 @@ export function BrandMark({ size = 40 }: { size?: number }) {
       <g transform="translate(256 262) rotate(-9)">
         <polygon
           points="14,16 124,29 203,-28 211,94 329,151 229,211 271,326 150,276 69,368 45,244 -78,190 36,123 5,3"
-          fill="var(--brand-shadow, #171412)"
+          fill="var(--brand-shadow, #1E223D)"
         />
         <polygon
           points="0,0 110,13 189,-44 197,78 315,135 215,195 257,310 136,260 55,352 31,228 -92,174 22,107 -9,-13"
-          fill="var(--brand-main, #FF5A3C)"
-          stroke="var(--brand-stroke, #171412)"
+          fill="var(--brand-main, #F54F1B)"
+          stroke="var(--brand-stroke, #1E223D)"
           strokeWidth="16"
           strokeLinejoin="round"
         />
-        <circle cx="0" cy="0" r="84" fill="var(--brand-spark, #FFD23F)" stroke="var(--brand-stroke, #171412)" strokeWidth="14" />
-        <line x1="0" y1="-44" x2="0" y2="-2" stroke="var(--brand-mark, #171412)" strokeWidth="36" strokeLinecap="round" />
-        <circle cx="0" cy="46" r="20" fill="var(--brand-mark, #171412)" />
+        <circle cx="0" cy="0" r="84" fill="var(--brand-spark, #E6D5B7)" stroke="var(--brand-stroke, #1E223D)" strokeWidth="14" />
+        <line x1="0" y1="-44" x2="0" y2="-2" stroke="var(--brand-mark, #1E223D)" strokeWidth="36" strokeLinecap="round" />
+        <circle cx="0" cy="46" r="20" fill="var(--brand-mark, #1E223D)" />
       </g>
     </svg>
   );

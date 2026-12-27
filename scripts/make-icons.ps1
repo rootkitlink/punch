@@ -5,10 +5,10 @@ Add-Type -AssemblyName System.Drawing
 $outDir = Join-Path $PSScriptRoot '..\public\icons'
 New-Item -ItemType Directory -Force -Path $outDir | Out-Null
 
-$cream  = [System.Drawing.ColorTranslator]::FromHtml('#F6F0E4')
-$ink    = [System.Drawing.ColorTranslator]::FromHtml('#171412')
-$coral  = [System.Drawing.ColorTranslator]::FromHtml('#FF5A3C')
-$yellow = [System.Drawing.ColorTranslator]::FromHtml('#FFD23F')
+$sand   = [System.Drawing.ColorTranslator]::FromHtml('#E6D5B7')
+$navy   = [System.Drawing.ColorTranslator]::FromHtml('#1E223D')
+$orange = [System.Drawing.ColorTranslator]::FromHtml('#F54F1B')
+$spark  = [System.Drawing.ColorTranslator]::FromHtml('#E6D5B7')
 
 function Get-BurstPoints([float]$cx, [float]$cy, [float]$outer, [float]$inner, [int]$spikes) {
   $pts = New-Object 'System.Collections.Generic.List[System.Drawing.PointF]'
@@ -27,7 +27,7 @@ function Draw-Icon([int]$size, [string]$name, [double]$contentScale = 1.0, [bool
   $g.SmoothingMode = [System.Drawing.Drawing2D.SmoothingMode]::AntiAlias
   $g.InterpolationMode = [System.Drawing.Drawing2D.InterpolationMode]::HighQualityBicubic
   $g.PixelOffsetMode = [System.Drawing.Drawing2D.PixelOffsetMode]::HighQuality
-  $g.Clear($cream)
+  $g.Clear($sand)
 
   # Логическая система координат: квадрат 512x512 с центром в (0,0).
   $k = ($size / 512.0) * $contentScale
@@ -46,40 +46,40 @@ function Draw-Icon([int]$size, [string]$name, [double]$contentScale = 1.0, [bool
     $path.AddArc([float](256 - $pad - $d), [float](256 - $pad - $d), [float]$d, [float]$d, 0, 90)
     $path.AddArc([float](-256 + $pad), [float](256 - $pad - $d), [float]$d, [float]$d, 90, 90)
     $path.CloseFigure()
-    $fill = New-Object System.Drawing.SolidBrush($cream)
+    $fill = New-Object System.Drawing.SolidBrush($sand)
     $g.FillPath($fill, $path)
-    $framePen = New-Object System.Drawing.Pen($ink, [float](18.0 / $contentScale))
+    $framePen = New-Object System.Drawing.Pen($navy, [float](18.0 / $contentScale))
     $framePen.LineJoin = [System.Drawing.Drawing2D.LineJoin]::Round
     $g.DrawPath($framePen, $path)
   }
 
   $g.RotateTransform(-9.0)
 
-  # Чёрная тень-подложка (смещение вправо-вниз) — фирменный офсет.
+  # Тёмно-синяя тень-подложка (смещение вправо-вниз) — фирменный офсет.
   $shadowPts = Get-BurstPoints 14 16 190 142 12
-  $shadowBrush = New-Object System.Drawing.SolidBrush($ink)
+  $shadowBrush = New-Object System.Drawing.SolidBrush($navy)
   $g.FillPolygon($shadowBrush, $shadowPts)
 
-  # Коралловая «взрывная» звезда с чёрным контуром.
+  # Оранжевая «взрывная» звезда с тёмно-синим контуром.
   $burstPts = Get-BurstPoints 0 0 190 142 12
-  $burstBrush = New-Object System.Drawing.SolidBrush($coral)
+  $burstBrush = New-Object System.Drawing.SolidBrush($orange)
   $g.FillPolygon($burstBrush, $burstPts)
-  $outline = New-Object System.Drawing.Pen($ink, 16)
+  $outline = New-Object System.Drawing.Pen($navy, 16)
   $outline.LineJoin = [System.Drawing.Drawing2D.LineJoin]::Round
   $g.DrawPolygon($outline, $burstPts)
 
-  # Жёлтый круг.
-  $circleBrush = New-Object System.Drawing.SolidBrush($yellow)
+  # Песочный круг.
+  $circleBrush = New-Object System.Drawing.SolidBrush($spark)
   $g.FillEllipse($circleBrush, -84, -84, 168, 168)
-  $circlePen = New-Object System.Drawing.Pen($ink, 14)
+  $circlePen = New-Object System.Drawing.Pen($navy, 14)
   $g.DrawEllipse($circlePen, -84, -84, 168, 168)
 
   # Восклицательный знак.
-  $markPen = New-Object System.Drawing.Pen($ink, 36)
+  $markPen = New-Object System.Drawing.Pen($navy, 36)
   $markPen.StartCap = [System.Drawing.Drawing2D.LineCap]::Round
   $markPen.EndCap = [System.Drawing.Drawing2D.LineCap]::Round
   $g.DrawLine($markPen, [float]0, [float]-44, [float]0, [float]-2)
-  $markBrush = New-Object System.Drawing.SolidBrush($ink)
+  $markBrush = New-Object System.Drawing.SolidBrush($navy)
   $g.FillEllipse($markBrush, -20, 26, 40, 40)
 
   $g.Dispose()

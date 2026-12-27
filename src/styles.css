@@ -1,59 +1,60 @@
 /* ═══════════════════════════════════════════════════════════════════════════
    Панч — тренажёр остроумия
-   Светлый «стендап-постер»: кремовая бумага, чёрная тушь, коралл и жёлтый,
-   жёсткие смещённые тени, крупная типографика.
+   Светлая тема — «стендап-постер» в песочно-синей палитре:
+   фон #e6d5b7, тушь и тёмные плашки #1e223d, оранжевый акцент #f54f1b.
    Ночная тема — тот же постер на тёмной сцене в фиолетовой палитре:
    фон #1e202c, карточки #31323e, акцент #60519b, текст и светлые плашки #bfc0d1.
    ═══════════════════════════════════════════════════════════════════════════ */
 
 :root {
   color-scheme: light;
-  --bg: #f6f0e4;
-  --bg-deep: #ebe1cd;
-  --paper: #fffdf8;
-  --paper-warm: #fff9ec;
-  --ink: #171412;
-  --ink-soft: #5c5448;
-  --ink-faint: #857b6c;
-  --coral: #ff5a3c;
-  --coral-soft: #ffe0d7;
-  --coral-ink: #7a2415;
-  --coral-bright: #ff5a3c;
-  --yellow: #ffd23f;
-  --yellow-soft: #ffefb6;
-  --green: #1f9d62;
-  --green-soft: #d9f3e4;
-  --green-ink: #14663f;
-  --red: #c93a22;
-  --danger-solid: #c93a22;
-  --danger-on: #ffffff;
-  --on-accent: #171412;
-  --on-coral: #171412;
-  --highlight: #ffd23f;
-  --coral-hover: #ff6b50;
-  --meter-low: #ff5a3c;
-  --advice-drill: #4d4118;
-  --brand-shadow: #171412;
-  --brand-main: #ff5a3c;
-  --brand-stroke: #171412;
-  --brand-spark: #ffd23f;
-  --brand-mark: #171412;
-  --diff-off: #c9bea9;
-  --verdict-bad: #e9e1d2;
-  --h2h-good: #fff7d1;
-  --h2h-meh: #ffece6;
-  --track: #f1e8d8;
-  --bar-empty: #e2d7c3;
-  --skeleton-a: #ece2cf;
-  --skeleton-b: #f9f4ea;
-  --dot: rgba(23, 20, 18, 0.06);
-  --line: rgba(23, 20, 18, 0.15);
-  --line-strong: rgba(23, 20, 18, 0.35);
-  --press-bg: rgba(23, 20, 18, 0.07);
-  --inset-shadow: rgba(23, 20, 18, 0.06);
-  --surface-translucent: rgba(255, 253, 248, 0.72);
-  --overlay: #f6f0e4;
-  --mistake-border: #c6472f;
+  --bg: #e6d5b7;
+  --bg-deep: #d8c4a0;
+  --paper: #f5ede0;
+  --paper-warm: #f8f1e5;
+  --ink: #1e223d;
+  --ink-soft: #484c65;
+  --ink-faint: #555970;
+  --coral: #f54f1b;
+  --coral-soft: #f9dccd;
+  --coral-ink: #8c2a0c;
+  --coral-bright: #f54f1b;
+  --yellow: #1e223d;
+  --yellow-soft: #f0dfc1;
+  --green: #1e223d;
+  --green-soft: #e9dfcb;
+  --green-ink: #1e223d;
+  --red: #a82c0b;
+  --danger-solid: #a82c0b;
+  --danger-on: #fff8ef;
+  --on-accent: #e6d5b7;
+  --on-coral: #15182d;
+  --highlight: #f54f1b;
+  --score-shadow-good: #f54f1b;
+  --coral-hover: #ff6330;
+  --meter-low: #a82c0b;
+  --advice-drill: #cfc1a7;
+  --brand-shadow: #1e223d;
+  --brand-main: #f54f1b;
+  --brand-stroke: #1e223d;
+  --brand-spark: #e6d5b7;
+  --brand-mark: #1e223d;
+  --diff-off: #b9aa8d;
+  --verdict-bad: #e2d5bd;
+  --h2h-good: #eee2cb;
+  --h2h-meh: #f9e1d4;
+  --track: #e2d3b8;
+  --bar-empty: #d9c8aa;
+  --skeleton-a: #e5d6bc;
+  --skeleton-b: #f7efe2;
+  --dot: rgba(30, 34, 61, 0.07);
+  --line: rgba(30, 34, 61, 0.17);
+  --line-strong: rgba(30, 34, 61, 0.35);
+  --press-bg: rgba(30, 34, 61, 0.08);
+  --inset-shadow: rgba(30, 34, 61, 0.08);
+  --surface-translucent: rgba(245, 237, 224, 0.78);
+  --overlay: #e6d5b7;
+  --mistake-border: #a82c0b;
   --border: 2px solid var(--ink);
   --shadow: 4px 4px 0 var(--ink);
   --shadow-sm: 3px 3px 0 var(--ink);
@@ -90,6 +91,7 @@
   --on-accent: #1e202c;
   --on-coral: #f6f5fc;
   --highlight: #4c4082;
+  --score-shadow-good: #bfc0d1;
   --coral-hover: #6f60ae;
   --meter-low: #f2a0b5;
   --advice-drill: #34364a;
@@ -850,6 +852,10 @@ button {
   margin-top: 6px;
 }
 
+.banner :focus-visible {
+  outline-color: var(--on-accent);
+}
+
 .demo-strip {
   display: flex;
   align-items: center;
@@ -1305,7 +1311,7 @@ button {
 
 .tone-good .score-num,
 .tone-great .score-num {
-  box-shadow: 4px 4px 0 var(--yellow);
+  box-shadow: 4px 4px 0 var(--score-shadow-good);
 }
 
 .score-big {
