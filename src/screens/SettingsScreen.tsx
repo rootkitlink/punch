@@ -609,7 +609,7 @@ export function SettingsScreen({
             <span>Это персональный тренажёр без аккаунтов и рейтингов. Оценка ИИ — не истина, а повод для второй попытки.</span>
           </li>
         </ul>
-        <p className="about-version">Панч · версия 0.1.0 · промпт {PROMPT_VERSION}</p>
+        <p className="about-version">Панч · версия 0.1.1 · промпт {PROMPT_VERSION}</p>
       </section>
     </div>
   );

@@ -1,5 +1,5 @@
 /* Сервис-воркер «Панча»: офлайн-оболочка и кэш статики. Работает с относительными путями, чтобы жить в подпапке GitHub Pages. */
-const CACHE = 'punch-shell-v3';
+const CACHE = 'punch-shell-v4';
 const CORE = [
   './',
   './index.html',
@@ -37,10 +37,10 @@ self.addEventListener('fetch', (event) => {
   const url = new URL(request.url);
   if (url.origin !== self.location.origin) return;
 
-  // Навигация: сначала сеть, при офлайне — сохранённая оболочка.
+  // Навигация: сначала сеть (минуя HTTP-кэш GitHub Pages с max-age=600), при офлайне — сохранённая оболочка.
   if (request.mode === 'navigate') {
     event.respondWith(
-      fetch(request)
+      fetch(request, { cache: 'no-cache' })
         .then((response) => {
           const copy = response.clone();
           caches.open(CACHE).then((cache) => cache.put(request, copy)).catch(() => undefined);

@@ -1,7 +1,7 @@
 {
   "name": "punch-trainer",
   "private": true,
-  "version": "0.1.0",
+  "version": "0.1.1",
   "description": "Панч — личный тренажёр остроумия: сетап → твой ответ → разбор ИИ-тренера → «дожми».",
   "type": "module",
   "scripts": {
