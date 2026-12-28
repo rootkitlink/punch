@@ -1,8 +1,9 @@
 import { StrictMode } from 'react';
 import { createRoot } from 'react-dom/client';
 import '@fontsource-variable/unbounded';
-import '@fontsource-variable/onest';
+import '@fontsource-variable/manrope';
 import './styles.css';
+import './theme-neon.css';
 import App from './App';
 import { initServiceWorker } from './lib/swUpdate';
 

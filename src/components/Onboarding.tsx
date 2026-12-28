@@ -10,7 +10,9 @@ export function Onboarding({ onSetupAI, onTryDemo }: OnboardingProps) {
     <div className="onboarding" role="dialog" aria-modal="true" aria-labelledby="onboarding-title">
       <div className="onboarding-card">
         <div className="onboarding-brand">
-          <BrandMark size={62} />
+          <span className="onboarding-tile">
+            <BrandMark size={50} />
+          </span>
           <div>
             <div className="onboarding-logo">ПАНЧ</div>
             <div className="onboarding-tag">тренажёр остроумия</div>

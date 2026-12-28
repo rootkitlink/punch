@@ -34,7 +34,7 @@ import {
   setOnboarded,
   type ParsedImport,
 } from './lib/storage';
-import { applyTheme, initialTheme, saveTheme, savedTheme, type Theme } from './lib/theme';
+import { applyTheme, initialTheme, saveTheme, type Theme } from './lib/theme';
 import { downloadFile } from './lib/utils';
 import { CollectionScreen } from './screens/CollectionScreen';
 import { ProgressScreen } from './screens/ProgressScreen';
@@ -82,24 +82,10 @@ export default function App() {
     return () => window.removeEventListener(SW_UPDATE_EVENT, onUpdate);
   }, []);
 
-  // Тема: применяем к документу и следим за системной, пока пользователь не выбрал вручную.
+  // Тема: применяем к документу. По умолчанию — тёмная «Неон-сцена», светлая включается вручную.
   useEffect(() => {
     applyTheme(theme);
   }, [theme]);
-
-  useEffect(() => {
-    let mq: MediaQueryList;
-    try {
-      mq = window.matchMedia('(prefers-color-scheme: dark)');
-    } catch {
-      return;
-    }
-    const onChange = (event: MediaQueryListEvent) => {
-      if (!savedTheme()) setTheme(event.matches ? 'dark' : 'light');
-    };
-    mq.addEventListener('change', onChange);
-    return () => mq.removeEventListener('change', onChange);
-  }, []);
 
   const toggleTheme = useCallback(() => {
     setTheme((prev) => {
@@ -263,7 +249,9 @@ export default function App() {
   if (!loaded) {
     return (
       <div className="splash" role="status" aria-live="polite">
-        <BrandMark size={72} />
+        <span className="splash-logo">
+          <BrandMark size={76} />
+        </span>
         <div className="splash-name">ПАНЧ</div>
         <div className="splash-sub">загружаю тренажёр…</div>
       </div>
@@ -275,7 +263,9 @@ export default function App() {
       <header className="topbar">
         <div className="topbar-inner">
           <button type="button" className="brand" onClick={() => changeTab('train')} aria-label="Панч — к тренировке">
-            <BrandMark size={38} />
+            <span className="brand-tile">
+              <BrandMark size={32} />
+            </span>
             <span className="brand-text">
               <span className="brand-name">ПАНЧ</span>
               <span className="brand-sub">тренажёр остроумия</span>

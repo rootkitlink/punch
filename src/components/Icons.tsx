@@ -284,26 +284,27 @@ export function IconSun(p: IconProps) {
   );
 }
 
-/** Фирменный знак: «взрыв» с восклицательным знаком. */
+/** Фирменный знак «Разряд»: пузырь реплики с молнией — фраза превращается в острую реплику. */
 export function BrandMark({ size = 40 }: { size?: number }) {
+  const bubble =
+    'M96 88 H416 A64 64 0 0 1 480 152 V304 A64 64 0 0 1 416 368 H268 L176 440 V368 H96 A64 64 0 0 1 32 304 V152 A64 64 0 0 1 96 88 Z';
   return (
-    <svg width={size} height={size} viewBox="0 0 512 512" aria-hidden="true" focusable="false">
-      <g transform="translate(256 262) rotate(-9)">
-        <polygon
-          points="14,16 124,29 203,-28 211,94 329,151 229,211 271,326 150,276 69,368 45,244 -78,190 36,123 5,3"
-          fill="var(--brand-shadow, #1E223D)"
-        />
-        <polygon
-          points="0,0 110,13 189,-44 197,78 315,135 215,195 257,310 136,260 55,352 31,228 -92,174 22,107 -9,-13"
-          fill="var(--brand-main, #F54F1B)"
-          stroke="var(--brand-stroke, #1E223D)"
-          strokeWidth="16"
-          strokeLinejoin="round"
-        />
-        <circle cx="0" cy="0" r="84" fill="var(--brand-spark, #E6D5B7)" stroke="var(--brand-stroke, #1E223D)" strokeWidth="14" />
-        <line x1="0" y1="-44" x2="0" y2="-2" stroke="var(--brand-mark, #1E223D)" strokeWidth="36" strokeLinecap="round" />
-        <circle cx="0" cy="46" r="20" fill="var(--brand-mark, #1E223D)" />
-      </g>
+    <svg width={size} height={size} viewBox="0 0 512 512" fill="none" aria-hidden="true" focusable="false">
+      <path d={bubble} fill="var(--brand-shadow, #1E223D)" transform="translate(16 16)" />
+      <path
+        d={bubble}
+        fill="var(--brand-main, #F54F1B)"
+        stroke="var(--brand-stroke, #1E223D)"
+        strokeWidth="24"
+        strokeLinejoin="round"
+      />
+      <path
+        d="M292 140 L184 266 H250 L220 350 L344 212 H272 Z"
+        fill="var(--brand-spark, #F8F1E5)"
+        stroke="var(--brand-stroke, #1E223D)"
+        strokeWidth="20"
+        strokeLinejoin="round"
+      />
     </svg>
   );
 }

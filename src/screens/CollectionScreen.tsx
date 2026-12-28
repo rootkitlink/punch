@@ -38,7 +38,9 @@ export function CollectionScreen({ jokes, onRemove, onGoTrain }: CollectionScree
           <p className="page-lead">Твои лучшие ответы и варианты ИИ — под рукой, чтобы потом рассказать.</p>
         </div>
         <div className="empty-card">
-          <BrandMark size={68} />
+          <span className="empty-logo">
+            <BrandMark size={56} />
+          </span>
           <h2 className="empty-title">Пока пусто</h2>
           <p className="empty-text">
             Когда ответ или вариант ИИ покажется достойным, нажми «В копилку» — он появится здесь. Это твой личный

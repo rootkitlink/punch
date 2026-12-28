@@ -26,7 +26,9 @@ export function ProgressScreen({ stats, onGoTrain, onOpenTechniques }: ProgressS
           <p className="page-lead">Серия дней, средние баллы, карта приёмов и история тренировок.</p>
         </div>
         <div className="empty-card">
-          <IconChart size={56} />
+          <span className="empty-logo">
+            <IconChart size={36} />
+          </span>
           <h2 className="empty-title">Здесь появится твой прогресс</h2>
           <p className="empty-text">
             Сделай первую попытку — и увидишь, какие приёмы уже работают, а над чем стоит поработать. Данные

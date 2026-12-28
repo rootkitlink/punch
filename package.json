@@ -1,7 +1,7 @@
 {
   "name": "punch-trainer",
   "private": true,
-  "version": "0.2.1",
+  "version": "0.3.0",
   "description": "Панч — личный тренажёр остроумия: сетап → твой ответ → разбор ИИ-тренера → «дожми».",
   "type": "module",
   "scripts": {
@@ -11,7 +11,7 @@
     "typecheck": "tsc --noEmit"
   },
   "dependencies": {
-    "@fontsource-variable/onest": "^6.0.0",
+    "@fontsource-variable/manrope": "^6.0.0",
     "@fontsource-variable/unbounded": "^6.0.0",
     "react": "^19.3.1",
     "react-dom": "^19.3.1"

@@ -1,17 +1,17 @@
 <!doctype html>
-<html lang="ru">
+<html lang="ru" data-theme="dark">
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
-    <meta name="color-scheme" content="light dark" />
-    <meta name="theme-color" content="#E6D5B7" />
+    <meta name="color-scheme" content="dark light" />
+    <meta name="theme-color" content="#090914" />
     <meta
       name="description"
       content="Панч — личный тренажёр остроумия: сетап, твой ответ, честный разбор от ИИ и вторая попытка."
     />
     <meta name="mobile-web-app-capable" content="yes" />
     <meta name="apple-mobile-web-app-capable" content="yes" />
-    <meta name="apple-mobile-web-app-status-bar-style" content="default" />
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
     <meta name="apple-mobile-web-app-title" content="Панч" />
     <link rel="manifest" href="./manifest.webmanifest" />
     <link rel="icon" type="image/svg+xml" href="./favicon.svg" />
@@ -19,16 +19,15 @@
     <link rel="apple-touch-icon" href="./icons/apple-touch-icon.png" />
     <title>Панч — тренажёр остроумия</title>
     <script>
-      // Тема до первой отрисовки: без вспышки светлого экрана в ночном режиме.
+      // Тема до первой отрисовки: «Неон-сцена» (тёмная) по умолчанию, светлая — только если пользователь выбрал её сам.
       (function () {
         try {
           var saved = localStorage.getItem('punch.theme.v1');
-          var dark = saved === 'dark' || (saved !== 'light' && window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches);
-          var theme = dark ? 'dark' : 'light';
+          var theme = saved === 'light' ? 'light' : 'dark';
           document.documentElement.dataset.theme = theme;
           document.documentElement.style.colorScheme = theme;
           var meta = document.querySelector('meta[name="theme-color"]');
-          if (meta) meta.setAttribute('content', dark ? '#1e202c' : '#e6d5b7');
+          if (meta) meta.setAttribute('content', theme === 'dark' ? '#090914' : '#f6f1fb');
         } catch (e) {}
       })();
     </script>
