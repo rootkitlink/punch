@@ -1,5 +1,5 @@
 import { useCallback, useEffect, useMemo, useState } from 'react';
-import { BrandMark, IconMoon, IconSun } from './components/Icons';
+import { BrandMark, IconMoon, IconRefresh, IconSun, IconX } from './components/Icons';
 import { Onboarding } from './components/Onboarding';
 import { TabBar } from './components/TabBar';
 import { CATEGORY_IDS } from './data/setups';
@@ -24,6 +24,7 @@ import {
   replaceAllData,
 } from './lib/db';
 import { computeStats } from './lib/stats';
+import { SW_UPDATE_EVENT, applySwUpdate, isUpdateAvailable } from './lib/swUpdate';
 import {
   buildExport,
   exportFilename,
@@ -67,6 +68,19 @@ export default function App() {
   });
   const [showOnboarding, setShowOnboarding] = useState<boolean>(() => !isOnboarded());
   const [theme, setTheme] = useState<Theme>(() => initialTheme());
+  const [updateReady, setUpdateReady] = useState<boolean>(() => isUpdateAvailable());
+  const [updateHidden, setUpdateHidden] = useState(false);
+
+  // Новая версия service worker готова к установке — показываем плашку.
+  useEffect(() => {
+    const onUpdate = (event: Event) => {
+      if (!(event as CustomEvent<boolean>).detail) return;
+      setUpdateReady(true);
+      setUpdateHidden(false);
+    };
+    window.addEventListener(SW_UPDATE_EVENT, onUpdate);
+    return () => window.removeEventListener(SW_UPDATE_EVENT, onUpdate);
+  }, []);
 
   // Тема: применяем к документу и следим за системной, пока пользователь не выбрал вручную.
   useEffect(() => {
@@ -350,6 +364,29 @@ export default function App() {
       </main>
 
       <TabBar active={tab} onChange={changeTab} collectionCount={jokes.length} />
+
+      {updateReady && !updateHidden && (
+        <div className="update-toast" role="status" aria-live="polite">
+          <span className="update-toast-icon" aria-hidden="true">
+            <IconRefresh size={18} />
+          </span>
+          <span className="update-toast-text">
+            <strong>Вышла новая версия</strong>
+            <span>Обнови, чтобы увидеть изменения</span>
+          </span>
+          <button type="button" className="update-toast-btn" onClick={applySwUpdate}>
+            Обновить
+          </button>
+          <button
+            type="button"
+            className="update-toast-close"
+            aria-label="Скрыть уведомление"
+            onClick={() => setUpdateHidden(true)}
+          >
+            <IconX size={15} />
+          </button>
+        </div>
+      )}
 
       {showOnboarding && <Onboarding onSetupAI={handleOnboardingSetup} onTryDemo={handleOnboardingDemo} />}
     </div>

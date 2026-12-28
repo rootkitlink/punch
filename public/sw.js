@@ -1,5 +1,5 @@
 /* Сервис-воркер «Панча»: офлайн-оболочка и кэш статики. Работает с относительными путями, чтобы жить в подпапке GitHub Pages. */
-const CACHE = 'punch-shell-v5';
+const CACHE = 'punch-shell-v6';
 const CORE = [
   './',
   './index.html',
@@ -12,13 +12,17 @@ const CORE = [
 ];
 
 self.addEventListener('install', (event) => {
+  // Новый воркер скачивает свежую оболочку и ждёт: приложение покажет плашку «Вышла новая версия».
   event.waitUntil(
     caches
       .open(CACHE)
       .then((cache) => cache.addAll(CORE.map((url) => new Request(url, { cache: 'reload' }))))
-      .catch(() => undefined)
-      .then(() => self.skipWaiting()),
+      .catch(() => undefined),
   );
+});
+
+self.addEventListener('message', (event) => {
+  if (event.data && event.data.type === 'SKIP_WAITING') self.skipWaiting();
 });
 
 self.addEventListener('activate', (event) => {

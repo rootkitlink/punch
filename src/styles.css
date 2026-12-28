@@ -3438,6 +3438,117 @@ button {
   color: var(--ink-soft);
 }
 
+/* ── Плашка обновления ──────────────────────────────────────────────────── */
+
+.update-toast {
+  position: fixed;
+  left: 12px;
+  right: 12px;
+  bottom: calc(74px + var(--safe-bottom));
+  z-index: 38;
+  max-width: 576px;
+  margin: 0 auto;
+  padding: 10px 10px 10px 12px;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  background: var(--coral);
+  color: var(--on-coral);
+  border: var(--border);
+  border-radius: 16px;
+  box-shadow: 4px 4px 0 var(--ink);
+  animation: update-toast-in 0.26s ease-out;
+}
+
+@keyframes update-toast-in {
+  from {
+    transform: translateY(14px);
+    opacity: 0;
+  }
+  to {
+    transform: none;
+    opacity: 1;
+  }
+}
+
+.update-toast-icon {
+  flex: none;
+  width: 34px;
+  height: 34px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  background: var(--paper);
+  color: var(--ink);
+  border: var(--border);
+  border-radius: 50%;
+}
+
+.update-toast-text {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  line-height: 1.25;
+}
+
+.update-toast-text strong {
+  font-size: 13.5px;
+  font-weight: 800;
+}
+
+.update-toast-text span {
+  font-size: 11.5px;
+  font-weight: 600;
+  opacity: 0.86;
+}
+
+.update-toast-btn {
+  flex: none;
+  padding: 7px 12px;
+  background: var(--paper);
+  color: var(--ink);
+  border: var(--border);
+  border-radius: 999px;
+  box-shadow: 2px 2px 0 var(--ink);
+  font-size: 12.5px;
+  font-weight: 800;
+  white-space: nowrap;
+  cursor: pointer;
+}
+
+.update-toast-btn:active {
+  transform: translate(2px, 2px);
+  box-shadow: none;
+}
+
+.update-toast-close {
+  flex: none;
+  width: 30px;
+  height: 30px;
+  padding: 0;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  background: transparent;
+  color: var(--on-coral);
+  border: none;
+  border-radius: 50%;
+  cursor: pointer;
+  opacity: 0.8;
+}
+
+.update-toast-close:active {
+  background: var(--press-bg);
+  opacity: 1;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .update-toast {
+    animation: none;
+  }
+}
+
 /* ── Адаптив и доступность ──────────────────────────────────────────────── */
 
 @media (max-width: 420px) {
