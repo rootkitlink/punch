@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" fill="none">
+  <!-- Вариант 2. «Микрофон»: стойка стендапера с искрой -->
+  <g transform="rotate(-28 256 268)">
+    <path d="M214 268 H298 L284 432 A28 28 0 0 1 228 432 Z" fill="#1E223D" stroke="#1E223D" stroke-width="22" stroke-linejoin="round"/>
+    <rect x="188" y="238" width="136" height="48" rx="20" fill="#E6D5B7" stroke="#1E223D" stroke-width="22"/>
+    <rect x="168" y="56" width="176" height="204" rx="88" fill="#F54F1B" stroke="#1E223D" stroke-width="24"/>
+    <path d="M214 112 H298 M214 152 H298 M214 192 H298" stroke="#1E223D" stroke-width="16" stroke-linecap="round"/>
+    <path d="M256 78 V224" stroke="#1E223D" stroke-width="16" stroke-linecap="round"/>
+    <path d="M206 128 C210 100 226 88 248 86" stroke="#F8F1E5" stroke-width="16" stroke-linecap="round"/>
+    <path d="M244 318 L238 402" stroke="#E6D5B7" stroke-width="14" stroke-linecap="round"/>
+  </g>
+  <path d="M404 62 L418 98 L454 112 L418 126 L404 162 L390 126 L354 112 L390 98 Z" fill="#F54F1B" stroke="#1E223D" stroke-width="16" stroke-linejoin="round"/>
+  <circle cx="438" cy="190" r="10" fill="#1E223D"/>
+  <circle cx="374" cy="196" r="7" fill="#1E223D"/>
+  <circle cx="468" cy="140" r="6" fill="#1E223D"/>
+</svg>

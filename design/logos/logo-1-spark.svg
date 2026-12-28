@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" fill="none">
+  <!-- Вариант 1. «Разряд»: реплика-пузырь с молнией -->
+  <path d="M96 88 H416 A64 64 0 0 1 480 152 V304 A64 64 0 0 1 416 368 H268 L176 440 V368 H96 A64 64 0 0 1 32 304 V152 A64 64 0 0 1 96 88 Z" fill="#1E223D" transform="translate(16 16)"/>
+  <path d="M96 88 H416 A64 64 0 0 1 480 152 V304 A64 64 0 0 1 416 368 H268 L176 440 V368 H96 A64 64 0 0 1 32 304 V152 A64 64 0 0 1 96 88 Z" fill="#F54F1B" stroke="#1E223D" stroke-width="24" stroke-linejoin="round"/>
+  <path d="M292 140 L184 266 H250 L220 350 L344 212 H272 Z" fill="#F8F1E5" stroke="#1E223D" stroke-width="20" stroke-linejoin="round"/>
+</svg>
