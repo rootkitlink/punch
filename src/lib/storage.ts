@@ -154,8 +154,9 @@ export function parseImport(text: string, currentSettings: Settings): ParsedImpo
     ) {
       jokes.push({
         ...(item as unknown as SavedJoke),
-        source: item.source === 'mine' ? 'mine' : 'variant',
+        source: item.source === 'mine' ? 'mine' : item.source === 'reply' ? 'reply' : 'variant',
         technique: typeof item.technique === 'string' ? (item.technique as SavedJoke['technique']) : null,
+        phrase: typeof item.phrase === 'string' && item.phrase.trim() ? item.phrase : undefined,
       });
     }
   }

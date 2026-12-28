@@ -37,6 +37,7 @@ import { applyTheme, initialTheme, saveTheme, savedTheme, type Theme } from './l
 import { downloadFile } from './lib/utils';
 import { CollectionScreen } from './screens/CollectionScreen';
 import { ProgressScreen } from './screens/ProgressScreen';
+import { RepliesScreen } from './screens/RepliesScreen';
 import { SettingsScreen } from './screens/SettingsScreen';
 import { TechniquesScreen } from './screens/TechniquesScreen';
 import { TrainScreen } from './screens/TrainScreen';
@@ -305,6 +306,17 @@ export default function App() {
             onEnableDemo={handleEnableDemo}
             onSaveSession={handleSaveSession}
             onUpdateAttempt={handleUpdateAttempt}
+            isJokeSaved={isJokeSaved}
+            onSaveJoke={handleSaveJoke}
+          />
+        </section>
+
+        <section hidden={tab !== 'replies'}>
+          <RepliesScreen
+            settings={settings}
+            configured={configured}
+            onOpenSettings={handleOpenSettings}
+            onEnableDemo={handleEnableDemo}
             isJokeSaved={isJokeSaved}
             onSaveJoke={handleSaveJoke}
           />

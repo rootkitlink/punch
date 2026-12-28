@@ -391,7 +391,7 @@ button {
   margin: 0 auto;
   height: 62px;
   display: grid;
-  grid-template-columns: repeat(5, minmax(0, 1fr));
+  grid-template-columns: repeat(6, minmax(0, 1fr));
 }
 
 .tab {
@@ -749,6 +749,7 @@ button {
 .round2-card,
 .joke-card,
 .variant-card,
+.reply-card,
 .empty-card,
 .h2h-card,
 .loading-card,
@@ -1914,6 +1915,164 @@ button {
   flex-direction: column;
   gap: 8px;
   padding-top: 2px;
+}
+
+/* ── Ответы на фразу ────────────────────────────────────────────────────── */
+
+.phrase-form {
+  gap: 10px;
+}
+
+.phrase-form .textarea {
+  min-height: 96px;
+}
+
+.tone-picker {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.tone-chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 7px;
+}
+
+.tone-chips .chip-filter {
+  padding: 6px 11px;
+  font-size: 12.5px;
+}
+
+.tone-hint {
+  margin: 0;
+  font-size: 12.5px;
+  line-height: 1.4;
+  color: var(--ink-soft);
+}
+
+.examples-row {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 6px;
+  padding-top: 10px;
+  border-top: 2px dashed var(--line);
+}
+
+.examples-label {
+  margin-right: 2px;
+  font-size: 10.5px;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--ink-soft);
+}
+
+.example-chip {
+  padding: 5px 10px;
+  background: transparent;
+  color: var(--ink);
+  border: 2px dashed var(--line-strong);
+  border-radius: 999px;
+  font-family: inherit;
+  font-size: 12.5px;
+  font-weight: 600;
+  line-height: 1.25;
+  text-align: left;
+  cursor: pointer;
+}
+
+.example-chip:active {
+  background: var(--press-bg);
+}
+
+@media (hover: hover) {
+  .example-chip:hover {
+    background: var(--yellow-soft);
+    border-color: var(--ink);
+  }
+}
+
+.replies-head-row {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+.replies-head-row .section-head {
+  flex: 1 1 220px;
+  min-width: 0;
+}
+
+.replies-title-line {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.replies-list {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.reply-card {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  padding: 14px;
+  background: var(--paper-warm);
+}
+
+.reply-top {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  flex-wrap: wrap;
+}
+
+.reply-num {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 32px;
+  padding: 4px 7px;
+  background: var(--coral);
+  color: var(--on-coral);
+  border: var(--border);
+  border-radius: 8px;
+  font-family: var(--font-display);
+  font-size: 10.5px;
+  font-weight: 800;
+  line-height: 1.15;
+  letter-spacing: 0.03em;
+}
+
+.reply-text {
+  margin: 0;
+  font-size: 17px;
+  font-weight: 700;
+  line-height: 1.38;
+  letter-spacing: -0.005em;
+  overflow-wrap: anywhere;
+}
+
+.reply-why {
+  margin: 0;
+  font-size: 13.5px;
+  line-height: 1.45;
+  color: var(--ink-soft);
+}
+
+.reply-actions {
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+  margin-top: 2px;
 }
 
 /* ── Копилка ────────────────────────────────────────────────────────────── */
@@ -3289,7 +3448,7 @@ button {
     font-size: 18px;
   }
   .tab-label {
-    font-size: 10px;
+    font-size: 9.5px;
   }
 }
 
@@ -3299,7 +3458,7 @@ button {
     padding-right: 12px;
   }
   .tab-label {
-    font-size: 9px;
+    font-size: 8.8px;
   }
   .subscore-row {
     grid-template-columns: 82px minmax(0, 1fr) 26px;

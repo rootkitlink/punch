@@ -80,12 +80,14 @@ export function CollectionScreen({ jokes, onRemove, onGoTrain }: CollectionScree
                 ? TECHNIQUE_MAP[joke.technique]?.name
                 : joke.techniqueLabel || null;
               const confirming = confirmId === joke.id;
+              const sourceLabel =
+                joke.source === 'mine' ? 'Мой ответ' : joke.source === 'reply' ? 'Ответ ИИ' : 'Вариант ИИ';
+              const sourceSticker =
+                joke.source === 'mine' ? 'sticker-ink' : joke.source === 'reply' ? 'sticker-coral' : 'sticker-yellow';
               return (
                 <article className="joke-card" key={joke.id}>
                   <div className="joke-top">
-                    <span className={`sticker ${joke.source === 'mine' ? 'sticker-ink' : 'sticker-yellow'}`}>
-                      {joke.source === 'mine' ? 'Мой ответ' : 'Вариант ИИ'}
-                    </span>
+                    <span className={`sticker ${sourceSticker}`}>{sourceLabel}</span>
                     {typeof joke.fun === 'number' && <span className="joke-fun">{joke.fun}/10</span>}
                     {techniqueName && <span className="chip chip-outline">{techniqueName}</span>}
                   </div>
@@ -93,12 +95,16 @@ export function CollectionScreen({ jokes, onRemove, onGoTrain }: CollectionScree
                   <p className="joke-text">«{joke.text}»</p>
                   {joke.why && <p className="joke-why">{joke.why}</p>}
 
-                  {setup && (
+                  {setup ? (
                     <p className="joke-setup">
                       <span className="joke-setup-tag">{CATEGORY_META[setup.category].label}</span>
                       {truncate(setup.text, 120)}
                     </p>
-                  )}
+                  ) : joke.phrase ? (
+                    <p className="joke-setup">
+                      <span className="joke-setup-tag">Фраза</span>«{truncate(joke.phrase, 120)}»
+                    </p>
+                  ) : null}
 
                   <div className="joke-actions">
                     <button type="button" className="chip-btn" onClick={() => void handleCopy(joke)}>

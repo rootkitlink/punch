@@ -88,6 +88,18 @@ export interface Evaluation {
   tasteCapped?: boolean;
 }
 
+/** Тон остроумных ответов в разделе «Ответы». */
+export type ReplyTone = 'any' | 'friendly' | 'ironic' | 'absurd';
+
+/** Один остроумный ответ на фразу пользователя. */
+export interface WittyReply {
+  text: string;
+  technique: TechniqueId | null;
+  /** Как назвал приём ИИ, если приём не из нашего списка. */
+  techniqueLabel?: string;
+  why: string;
+}
+
 export type CompareOutcome = 'v2' | 'v1' | 'tie' | 'unclear';
 
 export interface ComparisonResult {
@@ -143,7 +155,9 @@ export interface SavedJoke {
   id: string;
   text: string;
   setupId: string;
-  source: 'variant' | 'mine';
+  /** Фраза, на которую придуман ответ в разделе «Ответы». */
+  phrase?: string;
+  source: 'variant' | 'mine' | 'reply';
   technique: TechniqueId | null;
   techniqueLabel?: string;
   why?: string;
@@ -151,4 +165,4 @@ export interface SavedJoke {
   createdAt: number;
 }
 
-export type TabId = 'train' | 'collection' | 'progress' | 'techniques' | 'settings';
+export type TabId = 'train' | 'replies' | 'collection' | 'progress' | 'techniques' | 'settings';

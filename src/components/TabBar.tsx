@@ -1,6 +1,6 @@
 import type { ReactElement } from 'react';
 import type { TabId } from '../types';
-import { IconBookmark, IconChart, IconLayers, IconSliders, IconStar } from './Icons';
+import { IconBookmark, IconBubble, IconChart, IconLayers, IconSliders, IconStar } from './Icons';
 
 interface TabMeta {
   id: TabId;
@@ -10,6 +10,7 @@ interface TabMeta {
 
 const TABS: TabMeta[] = [
   { id: 'train', label: 'Тренажёр', icon: IconStar },
+  { id: 'replies', label: 'Ответы', icon: IconBubble },
   { id: 'collection', label: 'Копилка', icon: IconBookmark },
   { id: 'techniques', label: 'Приёмы', icon: IconLayers },
   { id: 'progress', label: 'Прогресс', icon: IconChart },

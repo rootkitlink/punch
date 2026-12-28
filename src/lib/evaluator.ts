@@ -6,10 +6,12 @@ import type {
   ComparisonResult,
   Evaluation,
   MistakeId,
+  ReplyTone,
   Settings,
   Setup,
   SubScores,
   TechniqueId,
+  WittyReply,
 } from '../types';
 import { getActiveConfig } from './config';
 import {
@@ -23,8 +25,10 @@ import {
 import {
   COMPARE_SYSTEM_PROMPT,
   EVAL_SYSTEM_PROMPT,
+  REPLIES_SYSTEM_PROMPT,
   buildCompareUserPrompt,
   buildEvalUserPrompt,
+  buildRepliesUserPrompt,
 } from './prompts';
 
 // ── Справочники для нормализации ответа модели ──────────────────────────────
@@ -362,6 +366,116 @@ export async function compareAttempts({ setup, first, second, settings, signal }
   const only = ok1 ?? ok2!;
   const outcome = ok1 ? mapFirst(only.winner) : mapSecond(only.winner);
   return { outcome, why: only.why };
+}
+
+// ── 10 остроумных ответов на фразу ──────────────────────────────────────────
+
+export const REPLY_COUNT = 10;
+
+function cleanReplyText(value: unknown, maxLen = 300): string {
+  if (typeof value !== 'string') return '';
+  let text = value.replace(/\s+/g, ' ').trim();
+  // Убираем нумерацию вида «1.», «2)», «— » в начале, если модель её добавила.
+  // Важно: число без точки/скобки не трогаем, чтобы не съесть начало реплики вроде «10 из 10».
+  text = text.replace(/^(?:\d+[.)]|[-–—•*])\s+/, '');
+  text = text.replace(/^[«"„“]+|[»"“]+$/g, '').trim();
+  return cleanText(text, maxLen);
+}
+
+/** Достаёт до 10 реплик из ответа модели; понимает и объект {"replies": [...]}, и просто массив. */
+export function normalizeReplies(raw: unknown): WittyReply[] {
+  let items: unknown[] = [];
+  if (Array.isArray(raw)) {
+    items = raw;
+  } else {
+    const root = asRecord(raw);
+    if (Array.isArray(root.replies)) items = root.replies;
+    else if (Array.isArray(root.variants)) items = root.variants;
+    else if (Array.isArray(root.answers)) items = root.answers;
+  }
+
+  const replies: WittyReply[] = [];
+  const seen = new Set<string>();
+  for (const item of items) {
+    let textRaw: unknown = '';
+    let techniqueRaw: unknown = null;
+    let whyRaw: unknown = '';
+    if (typeof item === 'string') {
+      textRaw = item;
+    } else {
+      const obj = asRecord(item);
+      textRaw = obj.text ?? obj.reply ?? obj.answer ?? '';
+      techniqueRaw = obj.technique ?? obj.technique_label ?? null;
+      whyRaw = obj.why ?? obj.comment ?? obj.note ?? '';
+    }
+
+    const text = cleanReplyText(textRaw);
+    if (text.length < 3) continue;
+    const key = norm(text);
+    if (seen.has(key)) continue;
+    seen.add(key);
+
+    const technique = matchTechnique(techniqueRaw);
+    const label =
+      !technique && typeof techniqueRaw === 'string' ? cleanText(techniqueRaw, 60) || undefined : undefined;
+    const why = typeof whyRaw === 'string' ? cleanText(whyRaw, 240) : '';
+
+    replies.push({ text, technique, techniqueLabel: label, why });
+    if (replies.length >= REPLY_COUNT) break;
+  }
+  return replies;
+}
+
+export interface GenerateRepliesParams {
+  phrase: string;
+  tone: ReplyTone;
+  settings: Settings;
+  signal?: AbortSignal;
+}
+
+/**
+ * Придумывает 10 остроумных ответов на фразу.
+ * Если модель вернула меньше 10 реплик — делает один добор и склеивает уникальные.
+ */
+export async function generateReplies({ phrase, tone, settings, signal }: GenerateRepliesParams): Promise<WittyReply[]> {
+  const run = async (temperature: number): Promise<WittyReply[]> => {
+    const raw = await callJson(settings, {
+      system: REPLIES_SYSTEM_PROMPT,
+      user: buildRepliesUserPrompt(phrase, tone, REPLY_COUNT),
+      temperature,
+      maxTokens: 3200,
+      timeoutMs: 90_000,
+      signal,
+    });
+    return normalizeReplies(raw);
+  };
+
+  let replies = await run(0.85);
+  if (replies.length === 0 && !signal?.aborted) {
+    replies = await run(0.7);
+  }
+  if (replies.length === 0) {
+    throw new LlmError('format', 'ИИ не смог придумать ответы на эту фразу. Попробуй переформулировать или нажать ещё раз.');
+  }
+
+  if (replies.length < REPLY_COUNT && !signal?.aborted) {
+    try {
+      const extra = await run(1.0);
+      const seen = new Set(replies.map((r) => norm(r.text)));
+      for (const item of extra) {
+        if (replies.length >= REPLY_COUNT) break;
+        const key = norm(item.text);
+        if (seen.has(key)) continue;
+        seen.add(key);
+        replies.push(item);
+      }
+    } catch (error) {
+      if (signal?.aborted) throw error;
+      // Первый заход уже дал реплики — показываем их, даже если добор не удался.
+    }
+  }
+
+  return replies.slice(0, REPLY_COUNT);
 }
 
 // ── Проверка подключения и список моделей ───────────────────────────────────

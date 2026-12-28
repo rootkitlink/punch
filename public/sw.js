@@ -1,5 +1,5 @@
 /* Сервис-воркер «Панча»: офлайн-оболочка и кэш статики. Работает с относительными путями, чтобы жить в подпапке GitHub Pages. */
-const CACHE = 'punch-shell-v4';
+const CACHE = 'punch-shell-v5';
 const CORE = [
   './',
   './index.html',

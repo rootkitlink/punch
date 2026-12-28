@@ -26,6 +26,17 @@ function Svg({ size = 20, className, children, ...rest }: IconProps & { children
   );
 }
 
+export function IconBubble(p: IconProps) {
+  return (
+    <Svg {...p}>
+      <path d="M4.2 4.5h15.6a1.7 1.7 0 0 1 1.7 1.7v8.6a1.7 1.7 0 0 1-1.7 1.7h-7.4l-4.9 3.7v-3.7H4.2a1.7 1.7 0 0 1-1.7-1.7V6.2a1.7 1.7 0 0 1 1.7-1.7z" />
+      <path d="M8 9.6v.2" />
+      <path d="M12 9.6v.2" />
+      <path d="M16 9.6v.2" />
+    </Svg>
+  );
+}
+
 export function IconStar(p: IconProps) {
   return (
     <Svg {...p}>
